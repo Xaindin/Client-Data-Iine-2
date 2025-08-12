@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Client Information Form</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial}
+  header{position:sticky;top:0;background:#fff;border-bottom:1px solid #eee;z-index:10}
+  .container{max-width:1100px;margin:0 auto;padding:16px}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .logo{max-height:48px}
+  h1{margin:0}
+  .section{background:#fafafa;border:1px solid #e6e8eb;border-radius:12px;padding:14px;margin:16px 0}
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+  label{display:block;font-size:12px;color:#64748b;margin:6px 0 4px}
+  input,select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;font-size:14px;background:white}
+  textarea{min-height:90px;resize:vertical}
+  .col-3{grid-column:span 3}.col-4{grid-column:span 4}.col-6{grid-column:span 6}.col-12{grid-column:span 12}
+  .btn{border:1px solid #cbd5e1;background:white;border-radius:12px;padding:10px 14px;font-weight:600;cursor:pointer}
+  .btn.primary{background:linear-gradient(135deg,#3b82f6,#60a5fa);color:white;border-color:transparent}
+  .table{width:100%;border-collapse:collapse} .table th,.table td{border:1px solid #e5e7eb;padding:8px;font-size:13px}
+  .pill{display:inline-flex;gap:6px;align-items:center;padding:6px 10px;border:1px dashed #cbd5e1;border-radius:999px;font-size:12px}
+  .help{font-size:12px;color:#64748b}
+  footer{text-align:center;color:#94a3b8;font-size:12px;margin:24px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="container row" style="justify-content:space-between">
+    <div class="row">
+      <img class="logo" alt="Logo" src="data:image/png;base64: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"/>
+      <h1>Client Information Form</h1>
+    </div>
+    <div class="row">
+      <button class="btn" type="button" id="saveDraft">Save Draft</button>
+      <button class="btn" type="button" id="loadDraft">Load Draft</button>
+    </div>
+  </div>
+</header>
+
+<form id="clientForm">
+  <div class="container">
+
+    <!-- Client Information -->
+    <div class="section">
+      <h2>Client Information</h2>
+      <div class="grid">
+        <div class="col-6"><label>Client Name *</label><input name="clientName" required/></div>
+        <div class="col-3"><label>Date</label><input type="date" name="date"/></div>
+        <div class="col-3"><label>Time</label><input type="time" name="time"/></div>
+
+        <div class="col-3"><label>Language</label>
+          <select name="language"><option value="">Select</option><option>English</option><option>Hindi</option><option>Gujarati</option><option>Other</option></select>
+        </div>
+        <div class="col-4"><label>Line 1</label>
+          <select id="line1" name="line1"><option value="">Select</option></select>
+        </div>
+        <div class="col-4"><label>Line 2</label>
+          <select id="line2" name="line2"><option value="">Select</option></select>
+        </div>
+        <div class="col-4"><label>Line 3</label>
+          <select name="line3"><option value="">Select</option><option>C1</option><option>C2</option></select>
+        </div>
+
+        <div class="col-3"><label>Charging (%)</label><input type="number" min="0" max="100" name="charging"/></div>
+        <div class="col-3"><label>Plugin</label><input name="plugin"/></div>
+        <div class="col-6"><label>Current Location</label>
+          <select name="currentLocation"><option value="">Select</option><option>Home</option><option>Office</option><option>Work</option><option>Friend</option><option>Other</option></select>
+        </div>
+
+        <div class="col-3"><label>Third Party (Y/N)</label><select name="thirdParty"><option value=""></option><option>Y</option><option>N</option></select></div>
+        <div class="col-3"><label>Client DOB</label><input type="date" name="dob"/></div>
+        <div class="col-3"><label>Client Age</label><input type="number" min="0" name="age"/></div>
+        <div class="col-3"><label>Aadhaar Number</label><input name="aadhaar"/></div>
+
+        <div class="col-3"><label>Gender</label><select name="gender"><option value=""></option><option>Male</option><option>Female</option><option>Other</option></select></div>
+        <div class="col-3"><label>Marriage (Y/N)</label><select name="marriage"><option value=""></option><option>Y</option><option>N</option></select></div>
+        <div class="col-3"><label>Kids (0–5)</label><select name="kids"><option value=""></option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+        <div class="col-3"><label>Date of Marriage</label><input type="date" name="dom"/></div>
+
+        <div class="col-3"><label>Number (Y/N)</label><select name="numberActive"><option value=""></option><option>Y</option><option>N</option></select></div>
+        <div class="col-3"><label>WhatsApp (Y/N)</label><select name="whatsapp"><option value=""></option><option>Y</option><option>N</option></select></div>
+        <div class="col-3"><label>Phone Number</label><input name="phone1"/></div>
+        <div class="col-3"><label>2nd Number</label><input name="phone2"/></div>
+
+        <div class="col-3"><label>Emergency No</label><input name="emergencyNo"/></div>
+        <div class="col-6"><label>E-mail</label><input type="email" name="email"/></div>
+        <div class="col-3"><label>Education</label>
+          <select name="education"><option value=""></option><option>Uneducated</option><option>Higher Edu</option><option>Bachelor</option><option>Master</option><option>Doctor/PHD</option></select>
+        </div>
+
+        <div class="col-3"><label>Work (Y/N)</label><select name="workYN"><option value=""></option><option>Y</option><option>N</option></select></div>
+        <div class="col-3"><label>Position</label><input name="position"/></div>
+        <div class="col-3"><label>Employment</label><select name="employment"><option value=""></option><option>Employed</option><option>Self-Employed</option><option>Student</option><option>Retired</option></select></div>
+        <div class="col-3"><label>Working Since</label><input type="number" min="1900" max="2100" name="workSince"/></div>
+
+        <div class="col-6"><label>Company Name</label><input name="companyName"/></div>
+        <div class="col-12"><label>Current Address</label><input name="currentAddress"/></div>
+
+        <div class="col-3"><label>Phone Model</label><input name="phoneModel"/></div>
+        <div class="col-3"><label>Other Phone (Y/N)</label><select name="otherPhoneYN"><option value=""></option><option>Y</option><option>N</option></select></div>
+        <div class="col-3"><label>Laptop (Y/N)</label><select name="laptopYN"><option value=""></option><option>Y</option><option>N</option></select></div>
+        <div class="col-3"><label>2-wheeler (Y/N)</label><select name="twoWheelerYN"><option value=""></option><option>Y</option><option>N</option></select></div>
+        <div class="col-3"><label>4-wheeler (Y/N)</label><select name="fourWheelerYN"><option value=""></option><option>Y</option><option>N</option></select></div>
+        <div class="col-3"><label>Total vehicles</label><input type="number" min="0" name="totalVehicle"/></div>
+        <div class="col-3"><label>Height (cm)</label><input type="number" min="0" name="height"/></div>
+        <div class="col-3"><label>Weight (kg)</label><input type="number" min="0" name="weight"/></div>
+        <div class="col-6"><label>Color Tone</label><select name="colorTone"><option value=""></option><option>Fair</option><option>Wheatish</option><option>Dusky</option><option>Dark</option></select></div>
+
+        <div class="col-3"><label>Passport (Y/N)</label><select name="passportYN"><option value=""></option><option>Y</option><option>N</option></select></div>
+        <div class="col-3"><label>Voter ID (Y/N)</label><select name="voterIdYN"><option value=""></option><option>Y</option><option>N</option></select></div>
+        <div class="col-3"><label>Place of Birth</label><input name="pob"/></div>
+        <div class="col-3"><label>Nationality</label><input name="nationality"/></div>
+        <div class="col-3"><label>Visa Rejected (Y/N)</label><select name="visaRejected"><option value=""></option><option>Y</option><option>N</option></select></div>
+        <div class="col-3"><label>Overstay (Y/N)</label><select name="overstayYN"><option value=""></option><option>Y</option><option>N</option></select></div>
+      </div>
+    </div>
+
+    <!-- Family Members -->
+    <div class="section">
+      <h2>Family Members</h2>
+      <div class="help">Add each family member below.</div>
+      <table class="table" id="familyTable">
+        <thead><tr>
+          <th>Member</th><th>Age</th><th>Job</th><th>Work/School Time</th>
+          <th>Home Time</th><th>Work Off</th><th>Remarks</th><th>Expected Visitors</th><th></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="row" style="margin-top:8px">
+        <button type="button" class="btn" id="addFamily" onclick="addFamilyRow()">+ Add Member</button>
+      </div>
+    </div>
+
+    <!-- Daily Call Log -->
+    <div class="section">
+      <h2>Daily Call Log</h2>
+      <table class="table" id="callTable">
+        <thead><tr>
+          <th>Relation</th><th>Time</th><th>Reason</th><th>Duration</th><th>Platform</th>
+          <th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th><th></th>
+        </tr></thead><tbody></tbody>
+      </table>
+      <div class="row" style="margin-top:8px">
+        <button type="button" class="btn" id="addCall" onclick="addCallRow()">+ Add Call</button>
+      </div>
+    </div>
+
+    <!-- Client Stage -->
+    <div class="section">
+      <h2>Client Stage (According to the Script)</h2>
+      <div class="grid">
+        <div class="col-3">
+          <label><input type="checkbox" name="stage_whatsapp"> WhatsApp</label>
+          <label><input type="checkbox" name="stage_idPhoto"> ID Photo</label>
+          <label><input type="checkbox" name="stage_frontId"> Front ID</label>
+          <label><input type="checkbox" name="stage_backId"> Back ID</label>
+        </div>
+        <div class="col-3">
+          <label><input type="checkbox" name="stage_cis"> CIS</label>
+          <label><input type="checkbox" name="stage_mainSuspect"> Main Suspect</label>
+          <label><input type="checkbox" name="stage_evidence"> Evidence</label>
+          <label><input type="checkbox" name="stage_cLetter"> C Letter</label>
+        </div>
+        <div class="col-3">
+          <label><input type="checkbox" name="stage_nSecret"> National Secret</label>
+          <label><input type="checkbox" name="stage_nsRules"> N.S. Rules & Regulations</label>
+          <label><input type="checkbox" name="stage_nsExplained"> N.S. Explained</label>
+          <label><input type="checkbox" name="stage_oath"> Oath</label>
+        </div>
+        <div class="col-3">
+          <label><input type="checkbox" name="stage_arrestWarrantExp"> Arrest Warrant Exp.</label>
+          <label><input type="checkbox" name="stage_arrestWarrantLetter"> Arrest Warrant Letter</label>
+          <label><input type="checkbox" name="stage_priority"> Priority</label>
+          <label><input type="checkbox" name="stage_request"> Request</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bank Details -->
+    <div class="section">
+      <h2>Bank Details</h2>
+      <table class="table" id="bankTable">
+        <thead><tr>
+          <th>Bank Name</th><th>Single/Joint</th><th>Saving/Current</th><th>Year</th>
+          <th>Purpose</th><th>Cheque Book</th><th>Passbook</th><th>Internet Banking</th>
+          <th>Phone Banking</th><th>UPI</th><th>PhonePe</th><th>Google Pay</th><th>Closing Balance</th><th>Fixed Deposit</th><th></th>
+        </tr></thead><tbody></tbody>
+      </table>
+      <div class="row" style="margin-top:8px">
+        <button type="button" class="btn" id="addBank" onclick="addBankRow()">+ Add Bank</button>
+      </div>
+    </div>
+
+    <!-- Assets -->
+    <div class="section">
+      <h2>Assets (Ask in detail)</h2>
+      <div class="grid">
+        <div class="col-3">
+          <label><input id="asset_rd" name="asset_rd" type="checkbox"> RD</label>
+          <input class="asset-amt" id="asset_rd_amt" name="asset_rd_amt" type="number" min="0" step="0.01" placeholder="Amount">
+          <label><input id="asset_mutualFunds" name="asset_mutualFunds" type="checkbox"> Mutual Funds</label>
+          <input class="asset-amt" id="asset_mutualFunds_amt" name="asset_mutualFunds_amt" type="number" min="0" step="0.01" placeholder="Amount">
+          <label><input id="asset_shares" name="asset_shares" type="checkbox"> Shares</label>
+          <input class="asset-amt" id="asset_shares_amt" name="asset_shares_amt" type="number" min="0" step="0.01" placeholder="Amount">
+          <label><input id="asset_gold" name="asset_gold" type="checkbox"> Gold</label>
+          <input class="asset-amt" id="asset_gold_amt" name="asset_gold_amt" type="number" min="0" step="0.01" placeholder="Amount">
+          <label><input id="asset_diamond" name="asset_diamond" type="checkbox"> Diamond</label>
+          <input class="asset-amt" id="asset_diamond_amt" name="asset_diamond_amt" type="number" min="0" step="0.01" placeholder="Amount">
+        </div>
+        <div class="col-3">
+          <label><input id="asset_silver" name="asset_silver" type="checkbox"> Silver</label>
+          <input class="asset-amt" id="asset_silver_amt" name="asset_silver_amt" type="number" min="0" step="0.01" placeholder="Amount">
+          <label><input id="asset_vehicle" name="asset_vehicle" type="checkbox"> Vehicle</label>
+          <input class="asset-amt" id="asset_vehicle_amt" name="asset_vehicle_amt" type="number" min="0" step="0.01" placeholder="Amount">
+          <label><input id="asset_realestate" name="asset_realestate" type="checkbox"> Real estate</label>
+          <input class="asset-amt" id="asset_realestate_amt" name="asset_realestate_amt" type="number" min="0" step="0.01" placeholder="Amount">
+          <label><input id="asset_cash" name="asset_cash" type="checkbox"> Cash</label>
+          <input class="asset-amt" id="asset_cash_amt" name="asset_cash_amt" type="number" min="0" step="0.01" placeholder="Amount">
+          <label><input id="asset_crypto" name="asset_crypto" type="checkbox"> Crypto</label>
+          <input class="asset-amt" id="asset_crypto_amt" name="asset_crypto_amt" type="number" min="0" step="0.01" placeholder="Amount">
+        </div>
+        <div class="col-3">
+          <label><input id="asset_ppf" name="asset_ppf" type="checkbox"> PPF</label>
+          <input class="asset-amt" id="asset_ppf_amt" name="asset_ppf_amt" type="number" min="0" step="0.01" placeholder="Amount">
+          <label><input id="asset_pf" name="asset_pf" type="checkbox"> PF</label>
+          <input class="asset-amt" id="asset_pf_amt" name="asset_pf_amt" type="number" min="0" step="0.01" placeholder="Amount">
+          <label><input id="asset_coins" name="asset_coins" type="checkbox"> Coins</label>
+          <input class="asset-amt" id="asset_coins_amt" name="asset_coins_amt" type="number" min="0" step="0.01" placeholder="Amount">
+          <label><input id="asset_limitedBooks" name="asset_limitedBooks" type="checkbox"> Limited Books</label>
+          <input class="asset-amt" id="asset_limitedBooks_amt" name="asset_limitedBooks_amt" type="number" min="0" step="0.01" placeholder="Amount">
+          <label><input id="asset_expWatches" name="asset_expWatches" type="checkbox"> Exp. Watches</label>
+          <input class="asset-amt" id="asset_expWatches_amt" name="asset_expWatches_amt" type="number" min="0" step="0.01" placeholder="Amount">
+        </div>
+        <div class="col-3">
+          <label>Asset Notes</label>
+          <textarea name="assetNotes" placeholder="Details about assets..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="row" style="justify-content:flex-end;gap:10px">
+      <div class="help">Submissions go to Google Sheets.</div>
+      <button class="btn primary" type="submit">Submit</button>
+    </div>
+
+    <div id="status" style="margin-top:12px"></div>
+    <footer>v1 — HTML form → Apps Script → Google Sheet</footer>
+  </div>
+</form>
+
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyK-l3o76gG2FkxoahP7AvH3dPbcUhCJgTKsqIC8A1nRrAovcRoYRrPOO_olrsLvRcYLg/exec";
+
+  // Utility
+  function tableToArray(tbody, keys){
+    const rows = [];
+    tbody.querySelectorAll('tr').forEach(tr=>{
+      const inp = tr.querySelectorAll('input,select,textarea');
+      const o = {};
+      keys.forEach((k,i)=>o[k]=inp[i]?inp[i].value:'');
+      rows.push(o);
+    });
+    return rows;
+  }
+
+  // Dynamic rows (globals for onclick)
+  window.addFamilyRow = function(obj={}){
+    const tb = document.querySelector('#familyTable tbody');
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td><input name="family_member[]" value="'+(obj.member||'')+'"></td>' +
+      '<td><input name="family_age[]" type="number" min="0" value="'+(obj.age||'')+'"></td>' +
+      '<td><input name="family_job[]" value="'+(obj.job||'')+'"></td>' +
+      '<td><input name="family_workTime[]" value="'+(obj.workTime||'')+'"></td>' +
+      '<td><input name="family_homeTime[]" value="'+(obj.homeTime||'')+'"></td>' +
+      '<td><input name="family_workOff[]" value="'+(obj.workOff||'')+'"></td>' +
+      '<td><input name="family_remarks[]" value="'+(obj.remarks||'')+'"></td>' +
+      '<td><input name="family_expectedVisitors[]" value="'+(obj.expectedVisitors||'')+'"></td>' +
+      '<td><button type="button" class="btn" onclick="this.closest(\'tr\').remove()">Remove</button></td>';
+    tb.appendChild(tr);
+  };
+  window.addCallRow = function(obj={}){
+    const tb = document.querySelector('#callTable tbody');
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td><input name="call_relation[]" value="'+(obj.relation||'')+'"></td>' +
+      '<td><input name="call_time[]" type="time" value="'+(obj.time||'')+'"></td>' +
+      '<td><input name="call_reason[]" value="'+(obj.reason||'')+'"></td>' +
+      '<td><input name="call_duration[]" value="'+(obj.duration||'')+'"></td>' +
+      '<td><input name="call_platform[]" value="'+(obj.platform||'')+'"></td>' +
+      '<td><input name="call_1st[]" value="'+(obj.c1||'')+'"></td>' +
+      '<td><input name="call_2nd[]" value="'+(obj.c2||'')+'"></td>' +
+      '<td><input name="call_3rd[]" value="'+(obj.c3||'')+'"></td>' +
+      '<td><input name="call_4th[]" value="'+(obj.c4||'')+'"></td>' +
+      '<td><input name="call_5th[]" value="'+(obj.c5||'')+'"></td>' +
+      '<td><input name="call_6th[]" value="'+(obj.c6||'')+'"></td>' +
+      '<td><button type="button" class="btn" onclick="this.closest(\'tr\').remove()">Remove</button></td>';
+    tb.appendChild(tr);
+  };
+  window.addBankRow = function(obj={}){
+    const tb = document.querySelector('#bankTable tbody');
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td><input name="bank_name[]" value="'+(obj.name||'')+'"></td>' +
+      '<td><input name="bank_singleJoint[]" value="'+(obj.singleJoint||'')+'"></td>' +
+      '<td><input name="bank_savingCurrent[]" value="'+(obj.type||'')+'"></td>' +
+      '<td><input name="bank_year[]" type="number" min="1900" max="2100" value="'+(obj.year||'')+'"></td>' +
+      '<td><input name="bank_purpose[]" value="'+(obj.purpose||'')+'"></td>' +
+      '<td><input name="bank_chequeBook[]" value="'+(obj.chequeBook||'')+'"></td>' +
+      '<td><input name="bank_passbook[]" value="'+(obj.passbook||'')+'"></td>' +
+      '<td><input name="bank_internetBanking[]" value="'+(obj.internetBanking||'')+'"></td>' +
+      '<td><input name="bank_phoneBanking[]" value="'+(obj.phoneBanking||'')+'"></td>' +
+      '<td><input name="bank_upi[]" value="'+(obj.upi||'')+'"></td>' +
+      '<td><input name="bank_phonepe[]" value="'+(obj.phonepe||'')+'"></td>' +
+      '<td><input name="bank_googlepay[]" value="'+(obj.googlepay||'')+'"></td>' +
+      '<td><input name="bank_closingBalance[]" value="'+(obj.closingBalance||'')+'"></td>' +
+      '<td><input name="bank_fixedDeposit[]" value="'+(obj.fd||'')+'"></td>' +
+      '<td><button type="button" class="btn" onclick="this.closest(\'tr\').remove()">Remove</button></td>';
+    tb.appendChild(tr);
+  };
+
+  // Init after DOM is ready
+  document.addEventListener('DOMContentLoaded', function(){
+    // Populate Line1 A01..A20 and Line2 B01..B20
+    var l1 = document.getElementById('line1');
+    var l2 = document.getElementById('line2');
+    for (var i=1;i<=20;i++){
+      var o1=document.createElement('option'); o1.textContent='A'+String(i).padStart(2,'0'); l1.appendChild(o1);
+      var o2=document.createElement('option'); o2.textContent='B'+String(i).padStart(2,'0'); l2.appendChild(o2);
+    }
+
+    // First rows + bind asset amount enables
+    addFamilyRow(); addCallRow(); addBankRow();
+    bindAssetAmounts();
+  });
+
+  function bindAssetAmounts(){
+    document.querySelectorAll('.asset-amt').forEach(function(amt){
+      var chk = document.getElementById(amt.id.replace('_amt',''));
+      var sync = function(){ amt.disabled = !(chk && chk.checked); };
+      if (chk){ chk.addEventListener('change', sync); sync(); }
+    });
+  }
+
+  // Draft Save/Load (works after DOM)
+  const form = document.getElementById('clientForm');
+  document.getElementById('saveDraft').onclick = function(){
+    const base = Object.fromEntries(new FormData(form).entries());
+    const fam = tableToArray(document.querySelector('#familyTable tbody'), ['member','age','job','workTime','homeTime','workOff','remarks','expectedVisitors']);
+    const calls = tableToArray(document.querySelector('#callTable tbody'), ['relation','time','reason','duration','platform','c1','c2','c3','c4','c5','c6']);
+    const banks = tableToArray(document.querySelector('#bankTable tbody'), ['name','singleJoint','type','year','purpose','chequeBook','passbook','internetBanking','phoneBanking','upi','phonepe','googlepay','closingBalance','fd']);
+    localStorage.setItem('clientFormDraftV2', JSON.stringify({base,fam,calls,banks}));
+    alert('Draft saved on this device.');
+  };
+  document.getElementById('loadDraft').onclick = function(){
+    const raw = localStorage.getItem('clientFormDraftV2');
+    if(!raw) return alert('No draft found.');
+    const {base={},fam=[],calls=[],banks=[]} = JSON.parse(raw);
+    for (const [k,v] of Object.entries(base)){ const el=form.elements[k]; if(!el) continue; if(el.type==='checkbox') el.checked=(v==='on'||v===true||v==='true'); else el.value=v; }
+    const fb=document.querySelector('#familyTable tbody'); fb.innerHTML=''; fam.forEach(r=>addFamilyRow(r));
+    const cb=document.querySelector('#callTable tbody'); cb.innerHTML=''; calls.forEach(r=>addCallRow(r));
+    const bb=document.querySelector('#bankTable tbody'); bb.innerHTML=''; banks.forEach(r=>addBankRow(r));
+    bindAssetAmounts();
+  };
+
+  // Submit (no-cors for GitHub Pages)
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    const status = document.getElementById('status');
+
+    const fam = tableToArray(document.querySelector('#familyTable tbody'),
+      ['member','age','job','workTime','homeTime','workOff','remarks','expectedVisitors']);
+    const calls = tableToArray(document.querySelector('#callTable tbody'),
+      ['relation','time','reason','duration','platform','c1','c2','c3','c4','c5','c6']);
+    const banks = tableToArray(document.querySelector('#bankTable tbody'),
+      ['name','singleJoint','type','year','purpose','chequeBook','passbook','internetBanking','phoneBanking','upi','phonepe','googlepay','closingBalance','fd']);
+
+    // Build assets object (checkbox + amount)
+    const assetKeys = ['rd','mutualFunds','shares','gold','diamond','silver','vehicle','realestate','cash','crypto','ppf','pf','coins','limitedBooks','expWatches'];
+    const assets = {};
+    assetKeys.forEach(function(k){
+      const has = (document.getElementById('asset_'+k) || {}).checked || false;
+      const amtEl = document.getElementById('asset_'+k+'_amt');
+      const amt = amtEl ? amtEl.value : '';
+      if (has || amt) assets[k] = { has: has, amount: amt };
+    });
+
+    const fd = new FormData(form);
+    fd.append('family_json', JSON.stringify(fam));
+    fd.append('calls_json', JSON.stringify(calls));
+    fd.append('banks_json', JSON.stringify(banks));
+    fd.append('assets_json', JSON.stringify(assets));
+
+    const body = new URLSearchParams(fd);
+    try {
+      await fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', body });
+      status.innerHTML = '<div class="pill" style="border-color:#10b981;color:#065f46;background:#ecfdf5">Submitted!</div>';
+      form.reset(); bindAssetAmounts();
+    } catch (err) {
+      console.error(err);
+      status.innerHTML = '<div class="pill" style="border-color:#ef4444;color:#991b1b;background:#fef2f2">Network error. Check connection.</div>';
+    }
+  });
+</script>
+
+</body>
+</html>
